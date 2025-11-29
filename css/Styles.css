@@ -1,0 +1,539 @@
+/* ==================================== */
+/* 1. VARIABLES GLOBALES Y BASE         */
+/* ==================================== */
+
+:root {
+    /* Colores base y superficies */
+    --color-dark-bg: #0a0e27;
+    --color-dark-surface: #1a1f3a;
+    --color-text-light: #e8eef5;
+    --color-text-secondary: #b0b8c8;
+
+    /* Colores Neón */
+    --color-neon-green: #39ff14;
+    --color-neon-shadow: 0 0 5px rgba(57, 255, 20, 0.8), 0 0 10px rgba(57, 255, 20, 0.5);
+    
+    /* Gradientes y fondos */
+    --color-gradiente-inicio: #0f1428;
+    --color-gradiente-fin: #0a0e27;
+}
+
+/* Base y tipografía */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Roboto', 'Oxygen', sans-serif;
+}
+
+/* Estilo para el body principal */
+body {
+    background: linear-gradient(135deg, var(--color-gradiente-inicio) 0%, var(--color-gradiente-fin) 100%);
+    color: var(--color-text-light);
+    display: flex;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+    line-height: 1.6;
+}
+
+/* ==================================== */
+/* 2. BARRA LATERAL (SIDEBAR)           */
+/* ==================================== */
+
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, var(--color-dark-surface) 0%, rgba(26, 31, 58, 0.8) 100%);
+    padding: 30px 20px;
+    box-shadow: 2px 0 20px rgba(0, 0, 0, 0.5);
+    z-index: 20;
+    border-right: 1px solid rgba(57, 255, 20, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-placeholder {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-text-light);
+    margin-bottom: 50px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(57, 255, 20, 0.2);
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nav-item {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nav-item:hover {
+    color: var(--color-neon-green);
+    background-color: rgba(57, 255, 20, 0.05);
+    border-left-color: var(--color-neon-green);
+}
+
+.nav-item.active {
+    background-color: rgba(57, 255, 20, 0.1);
+    border-left-color: var(--color-neon-green);
+    color: var(--color-neon-green);
+    font-weight: 600;
+}
+
+/* ==================================== */
+/* 3. CONTENIDO PRINCIPAL (MAIN CONTENT)*/
+/* ==================================== */
+
+.main-content {
+    flex-grow: 1;
+    padding: 40px 50px;
+    overflow-y: auto;
+    position: relative;
+    line-height: 1.6;
+}
+
+.content-page {
+    transition: opacity 0.3s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Título de sección */
+.section-title-neon {
+    font-size: 2rem;
+    color: var(--color-neon-green);
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--color-neon-green);
+    padding-bottom: 15px;
+    display: inline-block;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* ==================================== */
+/* 4. SECCIÓN REGISTRO Y FORMULARIOS    */
+/* ==================================== */
+
+/* ==================================== */
+/* 4. SECCIÓN REGISTRO Y FORMULARIOS    */
+/* ==================================== */
+
+.registro-container {
+    display: block;
+    margin-top: 30px;
+}
+
+.form-section {
+    background: rgba(26, 31, 58, 0.6);
+    padding: 50px;
+    border-radius: 8px;
+    border: 1px solid rgba(57, 255, 20, 0.15);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.qr-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+/* Estilos de formulario */
+.form-wrapper {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.registro-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    flex: 1;
+}
+
+.qr-button-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.neon-label {
+    color: var(--color-neon-green);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
+}
+
+.registro-form input[type="text"],
+.registro-form input[type="password"],
+.form-control {
+    padding: 12px 15px;
+    background: rgba(10, 14, 39, 0.8);
+    border: 2px solid rgba(57, 255, 20, 0.2);
+    color: var(--color-text-light);
+    font-size: 1rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', 'Roboto', 'Oxygen', sans-serif;
+    line-height: 1.5;
+}
+
+.file-input {
+    padding: 8px 12px;
+    background: rgba(10, 14, 39, 0.8);
+    border: 2px solid rgba(57, 255, 20, 0.2);
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.file-input:hover {
+    border-color: var(--color-neon-green);
+    background: rgba(10, 14, 39, 0.95);
+}
+
+.preview-container {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.foto-preview {
+    max-width: 120px;
+    max-height: 120px;
+    border-radius: 8px;
+    border: 2px solid rgba(57, 255, 20, 0.3);
+    object-fit: cover;
+}
+
+.foto-perfil-tabla {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid rgba(57, 255, 20, 0.3);
+    object-fit: cover;
+}
+
+.sin-foto {
+    color: var(--color-text-secondary);
+    font-style: italic;
+    font-size: 0.85rem;
+}
+
+.foto-preview-modal {
+    max-width: 150px;
+    max-height: 150px;
+    border-radius: 8px;
+    border: 2px solid rgba(57, 255, 20, 0.3);
+    object-fit: cover;
+}
+
+.foto-actual-container, .nueva-foto-container {
+    margin-bottom: 20px;
+}
+
+.modal {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.modal-content {
+    border: 1px solid rgba(57, 255, 20, 0.2);
+}
+
+.foto-preview-modal {
+    max-width: 150px;
+    max-height: 150px;
+    border-radius: 8px;
+    border: 2px solid rgba(57, 255, 20, 0.3);
+    object-fit: cover;
+}
+
+.foto-actual-container, .nueva-foto-container {
+    margin-bottom: 20px;
+}
+
+.modal {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.modal-content {
+    border: 1px solid rgba(57, 255, 20, 0.2);
+}
+
+.registro-form input[type="text"]:focus,
+.registro-form input[type="password"]:focus,
+.form-control:focus {
+    border-color: var(--color-neon-green);
+    outline: none;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+    background: rgba(10, 14, 39, 0.95);
+}
+
+.neon-button {
+    padding: 14px 40px;
+    background: var(--color-neon-green);
+    color: var(--color-dark-bg);
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.neon-button.button-submit {
+    white-space: nowrap;
+}
+
+.neon-button:hover:not(:disabled) {
+    background: #1fd914;
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.6);
+    transform: translateY(-2px);
+}
+
+.neon-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.qr-placeholder {
+    width: 280px;
+    height: 280px;
+    background: #fff;
+    border: 3px solid var(--color-neon-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #333;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(57, 255, 20, 0.2);
+}
+
+.download-button {
+    width: 280px;
+}
+
+/* ==================================== */
+/* 5. SECCIÓN MONITOREO Y TABLA         */
+/* ==================================== */
+
+.monitoreo-header {
+    background: linear-gradient(90deg, rgba(57, 255, 20, 0.1) 0%, rgba(57, 255, 20, 0.05) 100%);
+    padding: 20px 25px;
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 0;
+    border: 1px solid rgba(57, 255, 20, 0.2);
+    border-bottom: 2px solid var(--color-neon-green);
+    text-align: left;
+}
+
+.monitoreo-title {
+    color: var(--color-neon-green);
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.monitoreo-table-container {
+    background: rgba(26, 31, 58, 0.5);
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    border: 1px solid rgba(57, 255, 20, 0.15);
+    border-top: none;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table-dark thead th {
+    background: rgba(57, 255, 20, 0.08);
+    border-color: rgba(57, 255, 20, 0.2);
+    color: var(--color-neon-green);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    padding: 15px;
+}
+
+.table-dark tbody tr {
+    border-color: rgba(57, 255, 20, 0.1);
+}
+
+.table-dark tbody td {
+    padding: 15px;
+    color: var(--color-text-light);
+    vertical-align: middle;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.table-dark tbody tr:hover {
+    background-color: rgba(57, 255, 20, 0.05);
+}
+
+/* ==================================== */
+/* 6. BOTONES DE ACCIÓN                 */
+/* ==================================== */
+
+.btn {
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background-color: var(--color-neon-green);
+    border-color: var(--color-neon-green);
+    color: var(--color-dark-bg);
+}
+
+.btn-primary:hover {
+    background-color: #1fd914;
+    border-color: #1fd914;
+}
+
+.btn-danger {
+    background-color: #ff4444;
+    border-color: #ff4444;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #cc0000;
+    border-color: #cc0000;
+}
+
+.btn-info {
+    background-color: #4488ff;
+    border-color: #4488ff;
+    color: #fff;
+}
+
+.btn-info:hover {
+    background-color: #0055dd;
+    border-color: #0055dd;
+}
+
+.btn-success {
+    background-color: #44ff44;
+    border-color: #44ff44;
+    color: #000;
+}
+
+.btn-success:hover {
+    background-color: #00dd00;
+    border-color: #00dd00;
+}
+
+.btn-warning {
+    background-color: #ffaa00;
+    border-color: #ffaa00;
+    color: #000;
+}
+
+.btn-warning:hover {
+    background-color: #ff8800;
+    border-color: #ff8800;
+}
+
+.btn-secondary {
+    background-color: rgba(176, 184, 200, 0.2);
+    border-color: rgba(176, 184, 200, 0.5);
+    color: var(--color-text-secondary);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(176, 184, 200, 0.3);
+    border-color: var(--color-text-secondary);
+}
+
+/* ==================================== */
+/* 7. CONTENEDORES CON SCROLL VERTICAL  */
+/* ==================================== */
+
+.scrollable-table-container {
+    max-height: 600px;
+    overflow-y: auto;
+    border: 1px solid rgba(57, 255, 20, 0.15);
+    border-radius: 8px;
+    background: rgba(26, 31, 58, 0.5);
+}
+
+.scrollable-table-container::-webkit-scrollbar {
+    width: 12px;
+}
+
+.scrollable-table-container::-webkit-scrollbar-track {
+    background: rgba(57, 255, 20, 0.05);
+    border-radius: 6px;
+}
+
+.scrollable-table-container::-webkit-scrollbar-thumb {
+    background: rgba(57, 255, 20, 0.4);
+    border-radius: 6px;
+    border: 2px solid rgba(57, 255, 20, 0.05);
+}
+
+.scrollable-table-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(57, 255, 20, 0.6);
+}
+
+/* ==================================== */
+/* 8. SCROLL Y OTROS ELEMENTOS          */
+/* ==================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(57, 255, 20, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(57, 255, 20, 0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(57, 255, 20, 0.5);
+}

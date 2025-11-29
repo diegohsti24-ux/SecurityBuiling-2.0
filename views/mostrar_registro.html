@@ -1,0 +1,19 @@
+<%- include ("templates/header", {titulo: "Mostrar Registro"}) %>
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Correo</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% registros.forEach(function(registro) { %>
+            <tr>
+                <td><%= registro.nombre %></td>
+                <td><%= registro.edad %></td>
+                <td><%= registro.correo %></td>
+            </tr>
+        <% }); %>
+    </tbody>
+</table>

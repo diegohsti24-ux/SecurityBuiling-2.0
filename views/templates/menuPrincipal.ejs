@@ -1,0 +1,144 @@
+<!-- Partial: menuPrincipal (solo contenido del layout, sin <html>/<head>/<body>) -->
+<div class="sidebar">
+    <div class="main-content">
+        
+        <section id="registro" class="content-page active">
+            <div class="registro-container">
+                <div class="form-section">
+                    <h2 class="section-title-neon">REGISTRO / INICIO DE SECCION</h2>
+                        <form class="registro-form" id="formRegistro">
+                            <div class="input-group">
+                                <label for="nombre-registro" class="neon-label">NOMBRE</label>
+                                <input type="text" id="nombre-registro" name="nombre" placeholder="Ingrese su nombre" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="apellidos-registro" class="neon-label">APELLIDOS</label>
+                                <input type="text" id="apellidos-registro" name="apellidos" placeholder="Ingrese sus apellidos" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="area-registro" class="neon-label">AREA</label>
+                                <input type="text" id="area-registro" name="area" placeholder="Ingrese su área" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="password-registro" class="neon-label">CONTRASEÑA</label>
+                                <input type="password" class="form-control" id="password-registro" name="password" placeholder="Ingrese su contraseña" required aria-label="contraseña">
+                            </div>
+                            <button type="submit" class="neon-button">AGREGAR EMPLEADO</button>
+                        </form>
+                </div>
+                <div class="qr-section">
+                    <div class="qr-placeholder" id="qr-placeholder">
+                        <!-- Aquí se mostrará el QR generado -->
+                    </div>
+                    <button class="neon-button download-button" id="downloadQR" style="display:none;">DESCARGAR</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // No es necesario cambiar de sección, solo hay una visible
+            document.getElementById('registro').classList.remove('hidden');
+            document.querySelector('[data-page="registro"]').classList.add('active');
+
+            const formRegistro = document.getElementById('formRegistro');
+            const qrPlaceholder = document.getElementById('qr-placeholder');
+            const downloadBtn = document.getElementById('downloadQR');
+            let lastQRDataURL = '';
+
+            formRegistro.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const nombre = document.getElementById('nombre-registro').value.trim();
+                const apellidos = document.getElementById('apellidos-registro').value.trim();
+                const area = document.getElementById('area-registro').value.trim();
+                const password = document.getElementById('password-registro').value.trim();
+
+                // Validar que todos los campos estén completos
+                if (!nombre || !apellidos || !area || !password) {
+                    alert('Por favor completa todos los campos');
+                    return;
+                }
+
+                // Generar id único
+                const id = Date.now();
+
+                console.log('Enviando datos:', { id, nombre, apellidos, area, password });
+
+                // Guardar registro en MongoDB Atlas vía backend
+                try {
+                    const response = await fetch('/api/empleados', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id, nombre, apellidos, area, password })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (!response.ok) {
+                        throw new Error(data.error || 'Error al guardar');
+                    }
+                    
+                    console.log('Registro guardado exitosamente en MongoDB Atlas:', data);
+                    alert('¡Empleado registrado exitosamente!');
+                } catch (err) {
+                    console.error('Error al guardar el registro:', err);
+                    alert('Error al guardar el registro: ' + err.message);
+                }
+
+                // Generar URL para QR usando el id del registro
+                const qrUrl = `https://www.the-qrcode-generator.com/?id=${id}`;
+
+                // Mostrar el QR en pantalla
+                qrPlaceholder.innerHTML = '';
+                QRCode.toDataURL(qrUrl, { width: 200, margin: 2 }, function (err, url) {
+                    if (!err) {
+                        const img = document.createElement('img');
+                        img.src = url;
+                        img.alt = 'QR';
+                        img.style.width = '200px';
+                        img.style.height = '200px';
+                        qrPlaceholder.appendChild(img);
+                        lastQRDataURL = url;
+                        downloadBtn.style.display = 'inline-block';
+                    }
+                });
+
+                formRegistro.reset();
+            });
+
+            downloadBtn.addEventListener('click', function() {
+                if (lastQRDataURL) {
+                    const a = document.createElement('a');
+                    a.href = lastQRDataURL;
+                    a.download = 'qr-empleado.png';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                }
+            });
+        });
+    </script>
+
+    <style>
+        /* ...existing code de estilos... */
+        .sidebar {
+            width: 250px;
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 20px 0;
+        }
+        .nav-item {
+            padding: 15px 20px;
+            margin: 5px 0;
+            display: block;
+            color: #f0f0f0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .nav-item.active {
+            background-color: rgba(57, 255, 20, 0.1);
+            border-left: 4px solid #39ff14;
+        }
+    </style>
+    <!-- ...existing code de scripts externos... -->

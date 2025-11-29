@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: securitybuilding-app
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        fromService:
+          type: web
+          name: securitybuilding-app
+          property: port
+    healthCheckPath: /
+    disk:
+      name: securitybuilding-disk
+      mountPath: /opt/render/project/data
+      sizeGB: 1

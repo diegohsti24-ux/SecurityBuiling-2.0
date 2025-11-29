@@ -1,0 +1,151 @@
+<!-- Partial: menuPrincipal (solo contenido del layout, sin <html>/<head>/<body>) -->
+<div class="sidebar">
+        <div class="logo-placeholder">SECURITYBUILDING</div>
+        <nav>
+            <a href="#" class="nav-item" data-page="nosotros">
+                <div class="nav-text">NOSOTROS</div>
+            </a>
+            <a href="#" class="nav-item active" data-page="registro">
+                <div class="nav-text">REGISTRO / INICIO DE SECCION</div>
+            </a>
+            <a href="#" class="nav-item" data-page="monitoreo">
+                <div class="nav-text">MONITOREO</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-text">REPORTES / AUDITORIA</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-text">GESTION DE PERSONAL</div>
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        
+        <section id="nosotros" class="content-page active">
+            <h2 class="section-title-neon">NOSOTROS: EXPERTOS EN SEGURIDAD Y GESTIÓN</h2>
+            <div class="nosotros-content" style="padding: 20px 0; max-width: 800px;">
+                
+                <h3 style="color: #39ff14; margin-top: 30px;">¿De qué trata SECURITYBUILDING?</h3>
+                <p style="color: #f0f0f0; line-height: 1.6;">
+                    SECURITYBUILDING es una plataforma tecnológica de seguridad y gestión integral. Nuestra solución principal combina el monitoreo en tiempo real de activos y personal con herramientas avanzadas para la gestión de recursos humanos y el control de acceso mediante códigos QR y otros métodos modernos. Estamos enfocados en integrar la seguridad física con la gestión de datos operativos.
+                </p>
+
+                <h3 style="color: #39ff14; margin-top: 30px;">Nuestro Objetivo Principal</h3>
+                <p style="color: #f0f0f0; line-height: 1.6;">
+                    Nuestro objetivo principal es doble: garantizar la seguridad absoluta de las instalaciones y optimizar la eficiencia operativa. Buscamos proporcionar un entorno de trabajo tranquilo y controlado, minimizando riesgos y asegurando que cada recurso humano y cada activo sean rastreados y gestionados de forma transparente y eficiente.
+                </p>
+
+                <h3 style="color: #39ff14; margin-top: 30px;">¿Por qué nos dedicamos a esto?</h3>
+                <p style="color: #f0f0f0; line-height: 1.6;">
+                    Creemos firmemente que la prevención y la vigilancia inteligente son pilares fundamentales para el éxito en el mundo moderno. En un entorno empresarial cada vez más complejo, dedicamos nuestro esfuerzo a empoderar a nuestros clientes con información precisa y en tiempo real, permitiéndoles tomar decisiones de seguridad proactivas y brindando la tranquilidad de saber que su infraestructura y su personal están protegidos.
+                </p>
+            </div>
+        </section>
+
+        <section id="registro" class="content-page hidden">
+            <div class="registro-container">
+                <div class="form-section">
+                    <h2 class="section-title-neon">REGISTRO / INICIO DE SECCION</h2>
+                    <!-- En la sección de registro -->
+<form class="registro-form" id="formRegistro">
+    <div class="input-group">
+        <label for="nombre-registro" class="neon-label">NOMBRE</label>
+        <input type="text" id="nombre-registro" name="nombre" placeholder="NOMBRE" required>
+    </div>
+    <div class="input-group">
+        <label for="apellidos-registro" class="neon-label">APELLIDOS</label>
+        <input type="text" id="apellidos-registro" name="apellidos" placeholder="APELLIDOS" required>
+    </div>
+    <div class="input-group">
+        <label for="area-registro" class="neon-label">AREA</label>
+        <input type="text" id="area-registro" name="area" placeholder="AREA" required>
+    </div>
+    
+    <button type="submit" class="neon-button">AGREGAR EMPLEADO</button>
+</form>
+                </div>
+                <div class="qr-section">
+                    <div class="qr-placeholder">
+                        <p>QR</p>
+                    </div>
+                    <button class="neon-button download-button">DESCARGAR</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="monitoreo" class="content-page hidden">
+            <div class="monitoreo-header">
+                <h2 class="monitoreo-title">MONITOREO</h2>
+            </div>
+            
+            <div class="monitoreo-table-container">
+                <div class="table-row table-header">
+                    <div class="table-cell">NOMBRE</div>
+                    <div class="table-cell">AREA</div>
+                    <div class="table-cell">HORA/LLEGADA</div>
+                    <div class="table-cell">HORA/SALIDA</div>
+                </div>
+                
+                <div class="table-row">
+                    <div class="table-cell">NOMBRE</div>
+                    <div class="table-cell">AREA</div>
+                    <div class="table-cell">HORA/LLEGADA</div>
+                    <div class="table-cell">HORA/SALIDA</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">NOMBRE</div>
+                    <div class="table-cell">AREA</div>
+                    <div class="table-cell">HORA/LLEGADA</div>
+                    <div class="table-cell">HORA/SALIDA</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">NOMBRE</div>
+                    <div class="table-cell">AREA</div>
+                    <div class="table-cell">HORA/LLEGADA</div>
+                    <div class="table-cell">HORA/SALIDA</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Lógica simple para cambiar de sección con los botones de la barra lateral
+        document.addEventListener('DOMContentLoaded', () => {
+            const navItems = document.querySelectorAll('.nav-item');
+            const pages = document.querySelectorAll('.content-page');
+
+            // Encuentra la página que debe estar activa al inicio. Si no se define, se activa la primera.
+            let initialActivePage = document.querySelector('.nav-item.active')?.getAttribute('data-page');
+
+            // Si hay un 'active' inicial, asegúrate de que solo esa página se muestre.
+            if (initialActivePage) {
+                pages.forEach(page => page.classList.add('hidden'));
+                document.getElementById(initialActivePage)?.classList.remove('hidden');
+            } else {
+                 // Si no hay active en el HTML, activamos 'nosotros' (o la que se desee)
+                 document.getElementById('nosotros').classList.remove('hidden');
+                 document.querySelector('.nav-item[data-page="nosotros"]').classList.add('active');
+            }
+
+
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetPage = item.getAttribute('data-page');
+
+                    if (targetPage) {
+                        // Ocultar todas las páginas
+                        pages.forEach(page => page.classList.add('hidden'));
+                        
+                        // Remover 'active' de todos los items
+                        navItems.forEach(nav => nav.classList.remove('active'));
+
+                        // Mostrar la página objetivo y marcar el item como activo
+                        document.getElementById(targetPage).classList.remove('hidden');
+                        item.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>

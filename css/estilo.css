@@ -1,0 +1,276 @@
+/* Variables de color */
+:root {
+    --color-dark-bg: #000;
+    --color-dark-surface: #0e0e0e;
+    --color-neon-green: #39ff14; /* Verde neón brillante */
+    --color-neon-shadow: 0 0 5px rgba(57, 255, 20, 0.8), 0 0 10px rgba(57, 255, 20, 0.5);
+    --color-text-light: #f0f0f0;
+}
+
+/* Base y fondo general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--color-dark-bg);
+    color: var(--color-text-light);
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ------------------- */
+/* Barra Lateral (Sidebar) */
+/* ------------------- */
+.sidebar {
+    width: 250px;
+    background: var(--color-dark-surface);
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.logo-placeholder {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-text-light);
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-item {
+    color: var(--color-text-light);
+    text-decoration: none;
+    padding: 15px 0;
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: all 0.3s ease;
+    border-left: 5px solid transparent;
+}
+
+.nav-item:hover {
+    color: var(--color-neon-green);
+}
+
+.nav-item.active {
+    border-left: 5px solid var(--color-neon-green);
+    color: var(--color-neon-green);
+    font-weight: 600;
+    text-shadow: var(--color-neon-shadow);
+}
+
+/* ------------------- */
+/* Contenido Principal (Main Content) */
+/* ------------------- */
+.main-content {
+    flex-grow: 1;
+    padding: 20px;
+    background: linear-gradient(to right bottom, #000, #001f0050), /* Sutil gradiente oscuro */
+                url('ruta/a/tu/imagen-de-fondo.jpg') no-repeat center center;
+    background-size: cover;
+    position: relative;
+}
+
+.content-page {
+    transition: opacity 0.3s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ------------------- */
+/* Sección de Registro */
+/* ------------------- */
+.registro-container {
+    display: flex;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.form-section {
+    flex: 2;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.qr-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding-top: 80px; /* Ajuste visual */
+}
+
+.section-title-neon {
+    font-size: 1.5rem;
+    color: var(--color-neon-green);
+    margin-bottom: 30px;
+    text-shadow: var(--color-neon-shadow);
+    border-bottom: 2px solid var(--color-neon-green);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.registro-form {
+    display: grid;
+    grid-template-columns: 100px 1fr; /* Columna para el label y otra para el input */
+    gap: 20px 20px;
+    align-items: center;
+}
+
+.input-group {
+    display: contents; /* Permite que los hijos sigan el grid layout */
+}
+
+.neon-label {
+    background-color: var(--color-neon-green);
+    color: var(--color-dark-bg);
+    padding: 8px 15px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-align: center;
+    border-radius: 4px;
+    height: 40px; /* Asegurar la altura del label */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.registro-form input[type="text"] {
+    width: 100%;
+    padding: 10px 15px;
+    background: var(--color-dark-surface);
+    border: 1px solid rgba(57, 255, 20, 0.3);
+    color: var(--color-text-light);
+    font-size: 1rem;
+    border-radius: 4px;
+    transition: border-color 0.3s;
+}
+
+.registro-form input[type="text"]:focus {
+    border-color: var(--color-neon-green);
+    outline: none;
+    box-shadow: 0 0 5px rgba(57, 255, 20, 0.5);
+}
+
+.neon-button {
+    grid-column: 2 / 3; /* El botón ocupa solo la columna del input */
+    padding: 12px 25px;
+    background: var(--color-neon-green);
+    color: var(--color-dark-bg);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    box-shadow: var(--color-neon-shadow);
+    text-transform: uppercase;
+    justify-self: start;
+}
+
+.neon-button:hover {
+    background: #00e000;
+    box-shadow: 0 0 10px #00e000, 0 0 20px #00e000;
+}
+
+.qr-placeholder {
+    width: 250px;
+    height: 250px;
+    background: #fff;
+    border: 5px solid var(--color-neon-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #333;
+    border-radius: 5px;
+    box-shadow: var(--color-neon-shadow);
+}
+
+.download-button {
+    width: 250px;
+    justify-self: center;
+}
+
+/* ------------------- */
+/* Sección de Monitoreo */
+/* ------------------- */
+
+.monitoreo-header {
+    background-color: var(--color-neon-green);
+    padding: 15px 20px;
+    border-radius: 5px 5px 0 0;
+    margin-bottom: 20px;
+    box-shadow: var(--color-neon-shadow);
+    text-align: center;
+}
+
+.monitoreo-title {
+    color: var(--color-dark-bg);
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.monitoreo-table-container {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.table-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+.table-header {
+    background-color: rgba(57, 255, 20, 0.1); /* Fondo sutil de neón para el encabezado */
+    font-weight: 700;
+    color: var(--color-neon-green);
+    text-shadow: 0 0 2px rgba(57, 255, 20, 0.5);
+}
+
+.table-cell {
+    padding: 15px 20px;
+    text-align: center;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.table-row:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Pequeño detalle de esquina superior izquierda de la imagen original */
+.monitoreo-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -25px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--color-neon-green);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    z-index: 10;
+}
+

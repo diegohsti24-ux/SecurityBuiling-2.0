@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Actualización</title>
+</head>
+<body>
+    <h1>Test de Actualización de Empleado</h1>
+    <button onclick="testUpdate()">Probar Actualización Empleado ID 1</button>
+    <div id="result"></div>
+
+    <script>
+        async function testUpdate() {
+            console.log("🧪 === INICIANDO TEST DE ACTUALIZACIÓN ===");
+            
+            const empleadoId = "1";
+            const datosActualizados = {
+                area: "Seguridad Actualizada"
+            };
+            
+            console.log("🆔 ID del empleado:", empleadoId, typeof empleadoId);
+            console.log("📝 Datos a actualizar:", datosActualizados);
+            
+            try {
+                const response = await fetch(`/api/empleados/${empleadoId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(datosActualizados)
+                });
+                
+                console.log("📡 Respuesta del servidor - Status:", response.status);
+                console.log("📡 Respuesta del servidor - OK:", response.ok);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log("✅ Respuesta exitosa:", data);
+                    document.getElementById('result').innerHTML = `
+                        <h3>✅ Actualización Exitosa</h3>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    const errorData = await response.text();
+                    console.error("❌ Error en respuesta:", errorData);
+                    document.getElementById('result').innerHTML = `
+                        <h3>❌ Error</h3>
+                        <p>Status: ${response.status}</p>
+                        <p>Error: ${errorData}</p>
+                    `;
+                }
+            } catch (error) {
+                console.error("❌ Error en la petición:", error);
+                document.getElementById('result').innerHTML = `
+                    <h3>❌ Error en la Petición</h3>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+        
+        // También probar obtener empleado después de actualización
+        async function testGet() {
+            try {
+                const response = await fetch('/api/empleados/1');
+                const data = await response.json();
+                console.log("👤 Empleado actual:", data);
+            } catch (error) {
+                console.error("Error al obtener empleado:", error);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+   "name": "securitybuilding-backend",
+   "version": "1.0.0",
+   "description": "Backend para SecurityBuilding",
+   "main": "index.js",
+   "type": "module",
+   "scripts": {
+      "start": "node index.js",
+      "dev": "nodemon index.js",
+      "build": "echo 'Build completed'",
+      "render-postbuild": "echo 'Post-build completed'"
+   },
+   "keywords": [],
+   "author": "",
+   "license": "ISC",
+   "engines": {
+      "node": ">=18.0.0",
+      "npm": ">=8.0.0"
+   },
+   "dependencies": {
+      "ejs": "^3.1.10",
+      "express": "^5.1.0",
+      "mongoose": "^8.19.1",
+      "qrcode": "^1.5.1"
+   }
+}

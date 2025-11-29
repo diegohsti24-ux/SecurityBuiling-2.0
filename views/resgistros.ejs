@@ -1,0 +1,9 @@
+<%- include("templates/registro",{titulo:"Pagina de registros"})%>
+<form action="/models/registros.js" id="formulario" method="post">
+    <label for="nombre">Nombre:</label>
+    <input class="form-control mb-3" type="text" id="nombre" name="nombre" placeholder="nombre">
+
+    <button type="submit" class="btn btn-primary">Enviar</button>
+</form>
+
+<%- include("templates/footer")%>
